@@ -1,0 +1,239 @@
+/* ============================================
+   Admin Dashboard CSS
+   ============================================ */
+
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+.dashboard-header .admin-info {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* === Stat Cards Grid === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* === Chart Section === */
+.chart-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-card h5 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* === Recent Activity === */
+.activity-list {
+    list-style: none;
+    padding: 0;
+}
+
+.activity-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(74, 125, 255, 0.08);
+    transition: var(--transition-fast);
+}
+
+.activity-list li:hover {
+    background: rgba(74, 125, 255, 0.05);
+    padding-left: 0.5rem;
+}
+
+.activity-list .activity-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.activity-list .activity-text {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+.activity-list .activity-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* === Quick Actions === */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.quick-action-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    text-decoration: none;
+}
+
+.quick-action-btn:hover {
+    border-color: var(--blue-glow);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+    color: var(--blue-bright);
+}
+
+.quick-action-btn i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.quick-action-btn span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* === Slot Tracker === */
+.slot-tracker {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.slot-bar {
+    height: 12px;
+    background: var(--navy-mid);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.slot-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--blue-glow), var(--cyan));
+    transition: width 1s ease-out;
+    position: relative;
+}
+
+.slot-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 30px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+    border-radius: 6px;
+    animation: shimmer 1.5s infinite;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .quick-action-btn {
+        padding: 0.75rem;
+    }
+
+    .quick-action-btn i {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .quick-action-btn span {
+        font-size: 0.7rem;
+    }
+
+    .chart-card {
+        padding: 1rem;
+    }
+
+    .chart-card h5 {
+        font-size: 0.8rem;
+    }
+
+    .slot-tracker {
+        padding: 1rem;
+    }
+
+    .slot-bar {
+        height: 10px;
+        margin: 0.75rem 0;
+    }
+
+    .activity-list li {
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+    }
+
+    .activity-list .activity-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    .activity-list .activity-text {
+        font-size: 0.8rem;
+    }
+
+    .activity-list .activity-time {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        gap: 0.5rem;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .quick-action-btn {
+        padding: 0.6rem;
+        border-radius: var(--radius-md);
+    }
+}

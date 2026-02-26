@@ -1,0 +1,248 @@
+/* ============================================
+   Participant Panel CSS
+   ============================================ */
+
+.participant-header {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.participant-header .team-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--glass-border);
+    object-fit: cover;
+}
+
+.participant-header .team-code {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.participant-header .team-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* === Status Timeline === */
+.status-timeline {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.timeline-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    position: relative;
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background: var(--navy-light);
+    border: 2px solid var(--navy-accent);
+    flex-shrink: 0;
+}
+
+.timeline-step.completed .timeline-dot {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 8px rgba(46, 213, 115, 0.5);
+}
+
+.timeline-step.active .timeline-dot {
+    background: var(--blue-glow);
+    border-color: var(--blue-bright);
+    box-shadow: 0 0 8px rgba(74, 125, 255, 0.5);
+    animation: pulse-glow 1.5s infinite;
+}
+
+.timeline-connector {
+    width: 40px;
+    height: 2px;
+    background: var(--navy-light);
+    align-self: center;
+}
+
+.timeline-connector.completed {
+    background: var(--green);
+}
+
+/* === Info Cards === */
+.participant-info-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.participant-info-card h5 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* === Match Display === */
+.next-match-card {
+    background: linear-gradient(135deg, rgba(74, 125, 255, 0.1), rgba(0, 229, 255, 0.05));
+    border: 1px solid rgba(74, 125, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: border-glow 3s ease-in-out infinite;
+}
+
+.next-match-card .vs-text {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text-muted);
+}
+
+/* === Responsive === */
+
+/* --- Tablet --- */
+@media (max-width: 992px) {
+    .participant-header {
+        gap: 1rem;
+    }
+
+    .participant-header .team-name {
+        font-size: 1.25rem;
+    }
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+    .participant-header {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        padding: 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .participant-header .team-logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .participant-header .team-name {
+        font-size: 1.1rem;
+    }
+
+    .participant-header .team-code {
+        font-size: 0.7rem;
+    }
+
+    .participant-header .ms-auto {
+        margin-left: 0 !important;
+        margin-top: 0.5rem;
+    }
+
+    /* Status timeline vertical */
+    .status-timeline {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .timeline-step {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .timeline-connector {
+        width: 2px;
+        height: 16px;
+    }
+
+    /* Info cards */
+    .participant-info-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .participant-info-card h5 {
+        font-size: 0.8rem;
+        margin-bottom: 0.75rem;
+    }
+
+    /* Tables */
+    .table-dark-custom {
+        font-size: 0.75rem;
+    }
+
+    .table-dark-custom thead th {
+        padding: 0.5rem 0.4rem;
+        font-size: 0.6rem;
+    }
+
+    .table-dark-custom tbody td {
+        padding: 0.5rem 0.4rem;
+    }
+
+    /* Next match */
+    .next-match-card {
+        padding: 1.25rem;
+    }
+
+    .next-match-card .vs-text {
+        font-size: 1.5rem;
+    }
+
+    /* Announcement cards */
+    .announcement-card {
+        padding: 0.75rem;
+    }
+}
+
+/* --- Small Mobile --- */
+@media (max-width: 480px) {
+    .participant-header {
+        padding: 1rem;
+    }
+
+    .participant-header .team-logo {
+        width: 56px;
+        height: 56px;
+    }
+
+    .participant-header .team-name {
+        font-size: 1rem;
+    }
+
+    .participant-info-card {
+        padding: 0.75rem;
+    }
+
+    .timeline-step {
+        font-size: 0.7rem;
+    }
+}

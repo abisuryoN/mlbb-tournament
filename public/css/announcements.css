@@ -1,0 +1,121 @@
+/* ============================================
+   Announcements CSS
+   ============================================ */
+
+.announcement-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.announcement-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.announcement-card.type-info::before {
+    background: var(--blue-glow);
+}
+
+.announcement-card.type-warning::before {
+    background: var(--orange);
+}
+
+.announcement-card.type-urgent::before {
+    background: var(--red);
+    animation: pulse-glow 1.5s infinite;
+}
+
+.announcement-card:hover {
+    border-color: rgba(74, 125, 255, 0.3);
+    transform: translateX(3px);
+}
+
+.announcement-card .ann-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.announcement-card .ann-content {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.announcement-card .ann-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.announcement-type-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.type-badge-info {
+    background: rgba(74, 125, 255, 0.15);
+    color: var(--blue-bright);
+}
+
+.type-badge-warning {
+    background: rgba(255, 165, 2, 0.15);
+    color: var(--orange);
+}
+
+.type-badge-urgent {
+    background: rgba(255, 71, 87, 0.15);
+    color: var(--red);
+}
+
+/* FIX DROPDOWN ADMIN */
+
+.form-select-dark,
+select {
+
+background-color: #0b1220 !important;
+color: white !important;
+
+border: 1px solid #2b3b5a !important;
+border-radius: 10px !important;
+
+padding: 12px !important;
+
+appearance: none !important;
+-webkit-appearance: none !important;
+-moz-appearance: none !important;
+
+/* panah dropdown normal */
+background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 20 20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 7l5 5 5-5'/></svg>") !important;
+
+background-repeat: no-repeat !important;
+background-position: right 12px center !important;
+background-size: 16px !important;
+
+}
+
+
+/* warna option */
+select option {
+
+background-color: #0b1220;
+color: white;
+
+}

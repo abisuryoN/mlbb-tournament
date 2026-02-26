@@ -1,0 +1,58 @@
+/* ============================================
+   Check-in CSS
+   ============================================ */
+
+.checkin-toggle {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.checkin-toggle .status-indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-right: 0.5rem;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.checkin-toggle .status-indicator.open {
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(46, 213, 115, 0.5);
+}
+
+.checkin-toggle .status-indicator.closed {
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+}
+
+.checkin-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-fast);
+}
+
+.checkin-card:hover {
+    border-color: var(--blue-glow);
+}
+
+.checkin-card.checked {
+    border-color: var(--green);
+    background: rgba(46, 213, 115, 0.05);
+}
+
+.checkin-card .team-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
